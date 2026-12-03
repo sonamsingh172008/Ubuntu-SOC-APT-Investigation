@@ -1,0 +1,37 @@
+# APT Investigation Report
+
+## 1. Introduction
+This investigation focuses on analysing suspicious activities recorded in an Ubuntu SOC lab environment using APT event logs.
+
+## 2. Investigation Findings
+The log analysis identified the following suspicious activities:
+
+- Multiple failed login attempts for user Alice.
+- Successful administrator login from the same source IP.
+- Creation of a scheduled task named System Update.
+- Unusual external network connection.
+- Large outbound data transfer.
+
+## 3. Incident Timeline
+- 09:00 – Successful login for user Alice from 192.168.1.10.
+- 09:05 – Multiple failed login attempts for Alice from 192.168.1.50.
+- 09:08 – Successful administrator login from 192.168.1.50.
+- 09:12 – Scheduled task named System Update created.
+- 09:18 – Unusual external connection detected to 203.0.113.2.
+- 09:22 – Large outbound data transfer detected.
+- 09:25 – Administrator logout recorded.
+
+## 4. Security Analysis
+Repeated login failures followed by successful administrator access may indicate unauthorised access. The scheduled task and unusual outbound network activity require further investigation.
+
+The IP address 203.0.113.2 belongs to a documentation-only IP range and should be treated as a test indicator, not a confirmed malicious address.
+
+## 5. Recommendations
+- Use strong passwords and multi-factor authentication.
+- Monitor repeated failed login attempts.
+- Review scheduled tasks regularly.
+- Monitor unusual outbound network traffic.
+- Maintain and regularly analyse system logs.
+- Investigate large outbound data transfers.
+
+## 6. Conclusion
